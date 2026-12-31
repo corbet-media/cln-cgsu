@@ -1,0 +1,13 @@
+contract = 1
+about = "Light paper look entry for cgs-line person-words override check."
+state = "draft"
+
+[fields]
+character = ["bright", "calm"]
+signature = "Warm white paper ground with slate ink."
+never = ["dark wash"]
+polarity = "light"
+ground = "#FFFFFF"
+surface = "#F8FAFC"
+ink = "#0F172A"
+accent = "#2563EB"

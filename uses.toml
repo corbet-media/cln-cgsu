@@ -1,0 +1,89 @@
+contract = 1
+
+[category.brand]
+accent = "Supplies fallback accent colour when look does not set accent."
+ground = "Supplies fallback ground colour when look does not set ground."
+ink = "Supplies fallback ink colour when look does not set ink."
+palette = "Supplies fallback palette colours when look does not set palette."
+polarity = "Supplies fallback light or dark polarity before brand colour overrides when look does not set polarity."
+display-face = "Supplies fallback title bar font stack when look does not set display-face."
+body-face = "Supplies fallback body font stack when look does not set body-face."
+mono-face = "Supplies fallback monospace font stack when look does not set mono-face."
+display-name = "Prefixes window title bar label with brand displayName when short-name is unset."
+short-name = "Prefixes window title bar label with brand shortName."
+
+[category.look]
+brand = "Resolves referenced cdsb brand entry and inherits its fallback tokens into look."
+polarity = "Switches light or dark ground, window, and caption band polarity."
+ground = "Sets canvas ground colour (--ground)."
+surface = "Sets elevated window title bar and caption band colour (--bar / --band)."
+surface-alt = "Sets terminal viewport surface colour (--term)."
+ink = "Sets primary foreground ink colour (--ink-on-ground / --band-ink)."
+ink-muted = "Sets muted secondary ink colour (--ink-muted) on progress label and key badges."
+accent = "Sets pointer ring, cut indicator, and progress fill accent colour (--accent)."
+border = "Sets window border colour (--border)."
+palette = "Sets ANSI terminal palette colours (--c0..--c15)."
+display-face = "Sets title bar font family list."
+body-face = "Sets film and caption band body font family list."
+mono-face = "Sets terminal and key badge monospace font family list."
+type-base = "Scales caption and UI base font size."
+type-ratio = "Scales title bar display font size relative to type-base."
+weight-display = "Sets title bar font weight."
+weight-body = "Sets caption band body font weight."
+line-height = "Sets caption band line-height."
+line-height-display = "Sets title bar line-height."
+tracking-display = "Sets title bar letter-spacing in em."
+radius = "Sets demo window border-radius in px."
+border-width = "Sets demo window border width in px."
+border-style = "Sets demo window border style (solid, dashed, dotted)."
+elevation = "Selects window shadow/border elevation mode (flat, hairline, soft-shadow, hard-shadow)."
+shadow = "Sets demo window CSS box-shadow."
+space-base = "Scales caption band vertical and horizontal padding from space-base."
+
+[category.ui]
+look = "Resolves referenced cdsl look entry when no top-level look entry is given."
+density = "Scales window padding and caption band spacing (compact, comfortable, spacious)."
+input-mode = "Controls pointer arrow vs keyboard-only/touch visibility in the demo scene."
+shortcut-hints = "Controls keycap badge visibility (#keys) in the demo scene."
+focus-indicator = "Sets target click ring style (outline-ring, border-highlight, background-fill, underline)."
+motion = "Resolves referenced cdsm motion entry when no top-level motion entry is given."
+target-size = "Enforces minimum web clickable target size in CSS px via check u.target_size when real measurements exist."
+reduced-motion = "Replaces camera pan/zoom or pointer arcs with fades or cuts (none, opacity-only, essential-only)."
+
+[category.journey]
+progress-cue = "Draws step progress indicator (none, count, steps, bar) in the demo scene."
+
+[category.outline]
+unit = "Follows seconds unit for total size bounds; reports non-seconds units as not_followed."
+size = "Enforces total demo duration [min, max] in seconds via check u.outline_size."
+
+[category.motion]
+move-duration = "Bounds camera and pointer move durations in ms in timing.rs."
+motion-pace = "Scales camera, pointer, and typing speed (subtle=0.7, measured=1.0, brisk=1.35)."
+time-scale = "Scales step waiting and playback pace (real-time=1.0, slow-motion=0.5, time-lapse=2.0)."
+easing = "Selects scene camera and pointer easing curve (linear, ease-out, ease-in, ease-in-out, stepped)."
+stillness = "Sets lead, between-step, and tail hold durations (none, brief, measured, dominant)."
+cadence = "Sets cadenceStepFrames (ones=1, twos=2, threes=3, fours=4), aligns plan duration, quantizes engine seek, and checks u.cadence."
+path = "Selects pointer trajectory shape (linear vs arc) in scene.js."
+cut-rhythm = "Selects continuous vs edited cut-rhythm context for check u.frame_jump."
+audio-sync = "Aligns sound cues to beat grid when beat-locked and sound.tempo is set (cstt-cut executes the cue list)."
+camera-move = "Sets camera movement policy; reports viewer-led as not_followed."
+camera-pace = "Scales camera zoom/pan duration via cameraPaceFactor."
+
+[category.sound]
+loudness = "Sets target integrated loudness in LUFS passed to the cstt-cut cue plan and u.loudness."
+stereo-width = "Sets stereo width mode (mono, focused, wide) passed to the cstt-cut cue plan and u.stereo_width."
+attack = "Sets default fadeIn seconds (immediate=0, gentle=0.04, swell=0.6) on resolved audio cues."
+release = "Sets default fadeOut seconds (clean-stop=0.005, ring-out=0, fade-out=0.5, loop=0) on resolved audio cues."
+tempo = "Sets beat grid interval (beatSeconds = 60 / tempo) for beat-locked audio-sync cues."
+
+[category.page]
+look = "Resolves referenced cdsl look entry when no top-level or ui look entry is given."
+orientation = "Selects landscape (1920x1080), portrait (1080x1920), or square (1080x1080) when brief dimensions are omitted."
+text-alignment = "Aligns caption sentence text (#say) left, centre, right, or justify."
+
+[category.tone]
+never = "Checks literal banned terms in demo title, alt, and say sentences via u.tone."
+language-tag = "Supplies default BCP 47 language for brief.say when order.language is omitted and checks spelling via cgs-tone (u.language_tag)."
+exclamation-marks = "Checks exclamation-mark policy on title, alt, and say captions via cgs-tone (u.exclamation_marks)."
+emoji = "Checks emoji policy on title, alt, and say captions via cgs-tone (u.emoji)."

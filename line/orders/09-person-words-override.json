@@ -1,0 +1,42 @@
+{
+  "contract": 1,
+  "order": "0194e162-0000-7000-8000-000000000509",
+  "kind": "demo.film",
+  "rough": true,
+  "words": "Make this dark mode on twos with reduced motion and -16 LUFS.",
+  "entries": {
+    "look": "light-paper",
+    "motion": "ones-fluid",
+    "ui": "full-motion",
+    "sound": "loud-master"
+  },
+  "brief": {
+    "title": "Person words override entries",
+    "alt": {
+      "en": "Rough demo where person words override dark polarity, twos cadence, reduced motion, and loudness."
+    },
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "show": {
+      "terminal": {
+        "columns": 40,
+        "rows": 8,
+        "prompt": "$ "
+      }
+    },
+    "steps": [
+      { "id": "ping", "do": "type", "text": "echo ok", "expect": "ok" }
+    ],
+    "say": {
+      "ping": { "en": "Verify output." }
+    },
+    "rights": {
+      "holder": "House",
+      "license": "CC-BY-4.0",
+      "territories": ["001"],
+      "audience": "general"
+    }
+  },
+  "requestedAt": "2026-12-29T02:08:00.000Z[UTC]"
+}

@@ -1,0 +1,12 @@
+#!/bin/sh
+# The tiny program the terminal tests record. Synthetic data only.
+case "$1" in
+  hello) echo "Hello, $2." ;;
+  slow) sleep 2; echo "ready" ;;
+  mail) echo "write to someone@northline-post.net" ;;
+  where) ls -A /home; echo "home=$HOME"; env | cut -d= -f1 | sort | tr '\n' ' '; echo ;;
+  net) if ping -c1 -W1 1.1.1.1 >/dev/null 2>&1; then echo online; else echo offline; fi ;;
+  stay) sleep 3017 >/dev/null 2>&1 & echo started ;;
+  ask) printf 'Name? '; read -r name; echo "Welcome, $name." ;;
+  *) exit 3 ;;
+esac

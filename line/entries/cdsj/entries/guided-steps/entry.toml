@@ -1,0 +1,9 @@
+contract = 1
+about = "Guided step progress cue for cgs-line demo verification."
+state = "draft"
+
+[fields]
+character = ["clear", "patient"]
+signature = "Shows visible step progress without rushing."
+never = ["hide step progress"]
+progress-cue = "steps"

@@ -1,0 +1,42 @@
+{
+  "contract": 1,
+  "order": "0194e162-0000-7000-8000-000000000507",
+  "kind": "demo.film",
+  "rough": true,
+  "entries": {
+    "journey": "guided-steps",
+    "outline": "short-showcase",
+    "tone": "plain-english"
+  },
+  "brief": {
+    "title": "Guided journey showcase",
+    "alt": {
+      "en": "Rough demo with step progress cue, outline duration bounds, and tone checks."
+    },
+    "width": 640,
+    "height": 360,
+    "fps": 30,
+    "show": {
+      "terminal": {
+        "columns": 48,
+        "rows": 12,
+        "prompt": "$ "
+      }
+    },
+    "steps": [
+      { "id": "init", "do": "type", "text": "tool init", "expect": "initialized" },
+      { "id": "run", "do": "type", "text": "tool run", "expect": "done" }
+    ],
+    "say": {
+      "init": { "en": "Initialize the workspace.", "de": "Arbeitsbereich initialisieren." },
+      "run": { "en": "Run the check.", "de": "Pruefung starten." }
+    },
+    "rights": {
+      "holder": "House",
+      "license": "CC-BY-4.0",
+      "territories": ["001"],
+      "audience": "general"
+    }
+  },
+  "requestedAt": "2026-12-29T02:05:00.000Z[UTC]"
+}

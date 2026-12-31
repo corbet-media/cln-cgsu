@@ -1,0 +1,11 @@
+contract = 1
+name = "hyperframes"
+version = "0.1.0"
+license = "Apache-2.0"
+state = "ready"
+needs = ["node", "ffmpeg", "ffprobe"]
+kinds = ["demo.film"]
+
+[uses.further]
+
+[uses.less_far]

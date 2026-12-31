@@ -1,0 +1,58 @@
+{
+  "contract": 1,
+  "order": "0194e162-0000-7000-8000-000000000504",
+  "kind": "demo.film",
+  "rough": true,
+  "language": "en",
+  "brief": {
+    "title": "Single part: sound effect",
+    "alt": {
+      "en": "Rough web demo ordering only a sound.effect on click."
+    },
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "show": {
+      "web": {
+        "address": "notes.html",
+        "width": 960,
+        "height": 540
+      }
+    },
+    "steps": [
+      { "id": "save", "do": "click", "on": "button \"Save\"", "expect": "rough save" }
+    ],
+    "say": {
+      "save": { "en": "Click Save to store the note." }
+    },
+    "parts": [
+      {
+        "role": "chime",
+        "kind": "sound.effect",
+        "onClick": "save",
+        "gain": -6.0,
+        "brief": {
+          "title": "Soft rise",
+          "event": "rise",
+          "material": "glass",
+          "size": "small",
+          "force": "light",
+          "seconds": 0.5,
+          "rights": {
+            "holder": "House",
+            "license": "CC-BY-4.0",
+            "territories": ["001"],
+            "audience": "general"
+          }
+        }
+      }
+    ],
+    "rights": {
+      "holder": "House",
+      "license": "CC-BY-4.0",
+      "territories": ["001"],
+      "audience": "general"
+    }
+  },
+  "requestedAt": "2026-12-29T03:03:00.000Z[UTC]"
+}

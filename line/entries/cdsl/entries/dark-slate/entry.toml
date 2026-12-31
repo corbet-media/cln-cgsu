@@ -1,0 +1,18 @@
+contract = 1
+about = "Dark slate look entry for cgs-line demo verification."
+state = "draft"
+
+[fields]
+character = ["crisp", "calm"]
+signature = "Deep slate surface with high-contrast sky ink."
+never = ["harsh glow"]
+polarity = "dark"
+ground = "#0F172A"
+surface = "#1E293B"
+ink = "#F1F5F9"
+ink-muted = "#94A3B8"
+accent = "#38BDF8"
+border = "#334155"
+display-face = ["Inter"]
+body-face = ["Inter"]
+mono-face = ["JetBrains Mono"]

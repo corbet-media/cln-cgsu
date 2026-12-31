@@ -1,0 +1,40 @@
+{
+  "contract": 1,
+  "order": "0194e162-0000-7000-8000-000000000506",
+  "kind": "demo.film",
+  "rough": true,
+  "entries": {
+    "brand": "house-brand",
+    "look": "dark-slate",
+    "ui": "crisp-kbd",
+    "motion": "twos-reduced",
+    "page": "widescreen"
+  },
+  "brief": {
+    "title": "Dark look and twos cadence",
+    "alt": {
+      "en": "Rough demo styled with dark look, brand, ui, motion cadence twos, and landscape page."
+    },
+    "fps": 24,
+    "show": {
+      "terminal": {
+        "columns": 50,
+        "rows": 14,
+        "prompt": "> "
+      }
+    },
+    "steps": [
+      { "id": "status", "do": "type", "text": "app status", "expect": "ready" }
+    ],
+    "say": {
+      "status": { "en": "Check runtime status." }
+    },
+    "rights": {
+      "holder": "House",
+      "license": "CC-BY-4.0",
+      "territories": ["001"],
+      "audience": "general"
+    }
+  },
+  "requestedAt": "2026-12-29T02:04:00.000Z[UTC]"
+}

@@ -1,0 +1,7 @@
+contract = 1
+about = "Widescreen landscape page format for cgs-line demo verification."
+state = "draft"
+
+[fields]
+orientation = "landscape"
+text-alignment = "centre"

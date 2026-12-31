@@ -1,0 +1,13 @@
+{
+  "contract": 1,
+  "title": "Cargo check walkthrough",
+  "lines": [
+    {
+      "id": "build",
+      "speaker": "Ada",
+      "text": "Run cargo check to confirm every crate builds without errors.",
+      "pauseBeforeMs": 0,
+      "pauseAfterMs": 300
+    }
+  ]
+}

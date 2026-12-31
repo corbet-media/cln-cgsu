@@ -1,0 +1,51 @@
+{
+  "contract": 1,
+  "order": "0194e162-0000-7000-8000-000000000501",
+  "kind": "demo.film",
+  "rough": true,
+  "language": "en",
+  "zone": "public",
+  "brief": {
+    "title": "Single part: text script",
+    "alt": {
+      "en": "Rough terminal demo ordering only a text.script part."
+    },
+    "width": 640,
+    "height": 360,
+    "fps": 30,
+    "show": {
+      "terminal": {
+        "columns": 48,
+        "rows": 12,
+        "prompt": "$ "
+      }
+    },
+    "steps": [
+      { "id": "build", "do": "type", "text": "cargo check", "expect": "Finished" }
+    ],
+    "parts": [
+      {
+        "role": "script",
+        "kind": "text.script",
+        "brief": {
+          "topic": "Run cargo check to verify compilation",
+          "purpose": "narration",
+          "speakers": ["Ada"],
+          "rights": {
+            "holder": "House",
+            "license": "CC-BY-4.0",
+            "territories": ["001"],
+            "audience": "general"
+          }
+        }
+      }
+    ],
+    "rights": {
+      "holder": "House",
+      "license": "CC-BY-4.0",
+      "territories": ["001"],
+      "audience": "general"
+    }
+  },
+  "requestedAt": "2026-12-29T03:00:00.000Z[UTC]"
+}

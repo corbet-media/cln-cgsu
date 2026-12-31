@@ -1,0 +1,38 @@
+{
+  "contract": 1,
+  "order": "0194e162-0000-7000-8000-000000000411",
+  "kind": "demo.film",
+  "rough": true,
+  "language": "en",
+  "brief": {
+    "title": "Rough web click and page open",
+    "alt": {
+      "en": "Rough web demo hovering, clicking, and opening a second route."
+    },
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "show": {
+      "web": {
+        "address": "index.html",
+        "width": 960,
+        "height": 540
+      }
+    },
+    "steps": [
+      { "id": "inspect", "do": "click", "on": "button \"Inspect\"" },
+      { "id": "open", "do": "open", "address": "details.html", "expect": "Details" }
+    ],
+    "say": {
+      "inspect": { "en": "Click Inspect." },
+      "open": { "en": "Open the details view." }
+    },
+    "rights": {
+      "holder": "House",
+      "license": "CC-BY-4.0",
+      "territories": ["001"],
+      "audience": "general"
+    }
+  },
+  "requestedAt": "2026-12-29T02:10:00.000Z[UTC]"
+}

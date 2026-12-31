@@ -1,0 +1,5 @@
+contract = 1
+
+[kind."demo.film"]
+tool = "hyperframes"
+reason = "Renders HTML/CSS/JS demo scenes and inspects layout/contrast via HyperFrames."

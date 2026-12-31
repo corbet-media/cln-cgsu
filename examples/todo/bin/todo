@@ -1,0 +1,18 @@
+#!/bin/sh
+# A tiny list of things to do, for the demo and the tests. Synthetic data only.
+list=$HOME/todo.txt
+case "$1" in
+  add)
+    shift
+    echo "[ ] $*" >> "$list"
+    printf 'Added: \033[1m%s\033[0m\n' "$*" ;;
+  done)
+    sed -i "$2s/^\[ \]/[x]/" "$list"
+    printf '\033[32mDone:\033[0m %s\n' "$(sed -n "$2p" "$list" | cut -c5-)" ;;
+  list)
+    sleep "${TODO_SLOW:-0}"
+    nl -w2 -s' ' "$list" | sed 's/\[x\]/\x1b[32m[x]\x1b[0m/' ;;
+  *)
+    echo "usage: todo add <text> | done <number> | list" >&2
+    exit 2 ;;
+esac

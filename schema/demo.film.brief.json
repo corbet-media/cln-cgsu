@@ -1,0 +1,716 @@
+{
+  "$defs": {
+    "Amount": {
+      "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+      "type": "string"
+    },
+    "BriefRights": {
+      "additionalProperties": false,
+      "description": "Rights in the finished film, when stated in the brief.",
+      "properties": {
+        "audience": {
+          "type": "string"
+        },
+        "holder": {
+          "type": "string"
+        },
+        "license": {
+          "type": "string"
+        },
+        "territories": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "thirdParty": {
+          "items": {
+            "$ref": "#/$defs/ThirdParty"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "holder",
+        "license",
+        "territories",
+        "audience"
+      ],
+      "type": "object"
+    },
+    "Descriptor": {
+      "additionalProperties": false,
+      "description": "A reference to content: the core of the OCI content descriptor.",
+      "properties": {
+        "digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "mediaType": {
+          "type": "string"
+        },
+        "size": {
+          "description": "Bytes.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "mediaType",
+        "digest",
+        "size"
+      ],
+      "type": "object"
+    },
+    "Digest": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "Do": {
+      "oneOf": [
+        {
+          "enum": [
+            "click",
+            "press",
+            "open"
+          ],
+          "type": "string"
+        },
+        {
+          "const": "type",
+          "description": "Terminal: the command or answer, typed and run. Web: text into the thing `on`.",
+          "type": "string"
+        },
+        {
+          "const": "wait",
+          "description": "Until the text `text` appears.",
+          "type": "string"
+        }
+      ]
+    },
+    "Expect": {
+      "anyOf": [
+        {
+          "description": "This text is there.",
+          "type": "string"
+        },
+        {
+          "additionalProperties": false,
+          "description": "The command ended with this code.",
+          "properties": {
+            "exit": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "exit"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "What must hold after a step."
+    },
+    "Input": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "description": "A creation at a version.",
+          "properties": {
+            "creation": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            },
+            "role": {
+              "type": "string"
+            },
+            "version": {
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "role",
+            "creation",
+            "version"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Bytes already in the store.",
+          "properties": {
+            "descriptor": {
+              "$ref": "#/$defs/Descriptor"
+            },
+            "role": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "role",
+            "descriptor"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "Something an order works from."
+    },
+    "MarkDepSpec": {
+      "additionalProperties": false,
+      "description": "Upstream mark dependency for a contracted part.",
+      "properties": {
+        "mark": {
+          "type": "string"
+        },
+        "part": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "mark"
+      ],
+      "type": "object"
+    },
+    "MarkKind": {
+      "description": "Kind of mark on a made work that compositions attach to (`docs/CONCEPT.md`).",
+      "enum": [
+        "time",
+        "page",
+        "place"
+      ],
+      "type": "string"
+    },
+    "Money": {
+      "additionalProperties": false,
+      "description": "An amount of money, in the form of cai's `price_limit`.",
+      "properties": {
+        "amount": {
+          "$ref": "#/$defs/Amount"
+        },
+        "currency": {
+          "description": "ISO 4217, three capital letters.",
+          "pattern": "^[A-Z]{3}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "amount",
+        "currency"
+      ],
+      "type": "object"
+    },
+    "NeedMarkSpec": {
+      "additionalProperties": false,
+      "description": "Mark requirement checked on a returned part.",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MarkKind"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "PartSpec": {
+      "additionalProperties": false,
+      "description": "A part contracted out through `make.parts` (`text.script`, `audio.voiceover`, `graphic.markup`,\n`sound.effect`).",
+      "properties": {
+        "asset": {
+          "description": "Path under the staged scene directory for visual parts (defaults to `assets/parts/<role>.<ext>`).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "at": {
+          "description": "Explicit film seconds where an audio part plays.",
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "brief": {
+          "additionalProperties": true,
+          "default": {},
+          "type": "object"
+        },
+        "entries": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "fadeIn": {
+          "default": 0.0,
+          "format": "double",
+          "type": "number"
+        },
+        "fadeOut": {
+          "default": 0.0,
+          "format": "double",
+          "type": "number"
+        },
+        "from": {
+          "default": 0.0,
+          "format": "double",
+          "type": "number"
+        },
+        "gain": {
+          "default": 0.0,
+          "format": "double",
+          "type": "number"
+        },
+        "inputs": {
+          "items": {
+            "$ref": "#/$defs/Input"
+          },
+          "type": "array"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "markDeps": {
+          "items": {
+            "$ref": "#/$defs/MarkDepSpec"
+          },
+          "type": "array"
+        },
+        "model": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "needsMarks": {
+          "items": {
+            "$ref": "#/$defs/NeedMarkSpec"
+          },
+          "type": "array"
+        },
+        "onClick": {
+          "description": "Attach an audio part to a step's `click:<id>` timestamp.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "onStep": {
+          "description": "Attach an audio part to a step's `step:<id>` timestamp.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "optional": {
+          "default": false,
+          "type": "boolean"
+        },
+        "outputRole": {
+          "description": "Output role to pull from the part (defaults by contract kind).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "preset": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "role": {
+          "type": "string"
+        },
+        "rough": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "share": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Money"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "style": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tier": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "words": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "role",
+        "kind"
+      ],
+      "type": "object"
+    },
+    "Show": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "terminal": {
+              "$ref": "#/$defs/Terminal"
+            }
+          },
+          "required": [
+            "terminal"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "web": {
+              "$ref": "#/$defs/Web"
+            }
+          },
+          "required": [
+            "web"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "SoundEntry": {
+      "additionalProperties": false,
+      "description": "One sound of the film; the bytes come as an input of the order with the same role.",
+      "properties": {
+        "at": {
+          "default": [
+            0.0
+          ],
+          "description": "Film seconds where it plays; default `[0.0]`.",
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "type": "array"
+        },
+        "fadeIn": {
+          "default": 0.0,
+          "format": "double",
+          "type": "number"
+        },
+        "fadeOut": {
+          "default": 0.0,
+          "format": "double",
+          "type": "number"
+        },
+        "from": {
+          "default": 0.0,
+          "description": "Start offset in seconds within the source sound.",
+          "format": "double",
+          "type": "number"
+        },
+        "gain": {
+          "default": 0.0,
+          "description": "Gain in dB.",
+          "format": "double",
+          "type": "number"
+        },
+        "role": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "role"
+      ],
+      "type": "object"
+    },
+    "Step": {
+      "additionalProperties": false,
+      "properties": {
+        "address": {
+          "description": "`open`: a path among the brief's files.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "do": {
+          "$ref": "#/$defs/Do"
+        },
+        "expect": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Expect"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "hidden": {
+          "description": "Preparation: run, not shown.",
+          "type": "boolean"
+        },
+        "hold": {
+          "description": "Seconds the result stands, at least; never under the reading time.",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "keys": {
+          "description": "`press`: `Enter`, `Tab`, `Escape`, `Up`, `Down`, `Ctrl+C`, a single character.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "look": {
+          "description": "Where the viewer looks: a text on screen, or (web) a thing. Absent: at what changed.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "on": {
+          "description": "Web `click` and `type`: the thing, by role and name: `button \"Save\"`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "text": {
+          "description": "`type`: what is typed. `wait`: what is waited for.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "do"
+      ],
+      "type": "object"
+    },
+    "Terminal": {
+      "additionalProperties": false,
+      "description": "A terminal of a fixed size.",
+      "properties": {
+        "columns": {
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "prompt": {
+          "type": "string"
+        },
+        "rows": {
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "columns",
+        "rows",
+        "prompt"
+      ],
+      "type": "object"
+    },
+    "ThirdParty": {
+      "additionalProperties": false,
+      "description": "A part of a creation that somebody else holds rights in.",
+      "properties": {
+        "license": {
+          "description": "An SPDX licence expression.",
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "what": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "what",
+        "license",
+        "source"
+      ],
+      "type": "object"
+    },
+    "Web": {
+      "additionalProperties": false,
+      "description": "A page served from the brief's files, in a window of a fixed size (CSS pixels).",
+      "properties": {
+        "address": {
+          "description": "A path among the brief's files, such as `index.html?tab=2`.",
+          "type": "string"
+        },
+        "height": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "width": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "address",
+        "width",
+        "height"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "alt": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "The text alternative by language.",
+      "type": "object"
+    },
+    "files": {
+      "description": "Names of the files the program needs; their bytes are the order's inputs of role\n`file`, in this order.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "fps": {
+      "default": 30,
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "height": {
+      "description": "Film height in even pixels >= 16; derived from `page.orientation` / `1080` when omitted.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "loudness": {
+      "format": "double",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "parts": {
+      "items": {
+        "$ref": "#/$defs/PartSpec"
+      },
+      "type": "array"
+    },
+    "rights": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/BriefRights"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "say": {
+      "additionalProperties": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object"
+      },
+      "description": "By step id: the sentence shown while it happens, by language.",
+      "type": "object"
+    },
+    "show": {
+      "$ref": "#/$defs/Show"
+    },
+    "sound": {
+      "items": {
+        "$ref": "#/$defs/SoundEntry"
+      },
+      "type": "array"
+    },
+    "steps": {
+      "items": {
+        "$ref": "#/$defs/Step"
+      },
+      "type": "array"
+    },
+    "thirdParty": {
+      "items": {
+        "$ref": "#/$defs/ThirdParty"
+      },
+      "type": "array"
+    },
+    "title": {
+      "type": "string"
+    },
+    "width": {
+      "description": "Film width in even pixels >= 16; derived from `page.orientation` / `1920` when omitted.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "title",
+    "alt",
+    "show",
+    "steps"
+  ],
+  "title": "Brief",
+  "type": "object"
+}

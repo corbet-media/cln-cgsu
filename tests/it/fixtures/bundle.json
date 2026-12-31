@@ -1,0 +1,8 @@
+{
+  "contract": 1,
+  "query": { "kind": "demo.film" },
+  "loading": { "piece": "cdsa", "commit": "4444444444444444444444444444444444444444" },
+  "layers": [{ "kind": "own", "source": "cdsu", "commit": "1111111111111111111111111111111111111111" }],
+  "pieces": [{ "piece": "cdsu", "commit": "1111111111111111111111111111111111111111", "rules": {}, "context": [], "exemplars": [] }],
+  "rules": { "brand": { "mark": "bottom-right" } }
+}

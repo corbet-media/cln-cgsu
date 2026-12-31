@@ -1,0 +1,8 @@
+contract = 1
+about = "Full-motion UI description for cgs-line person-words override check."
+state = "draft"
+
+[fields]
+density = "comfortable"
+reduced-motion = "none"
+target-size = 44

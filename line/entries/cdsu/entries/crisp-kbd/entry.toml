@@ -1,0 +1,11 @@
+contract = 1
+about = "Crisp keyboard-focused UI description for cgs-line demo verification."
+state = "draft"
+
+[fields]
+density = "comfortable"
+input-mode = "keyboard-only"
+shortcut-hints = ["inline"]
+focus-indicator = "outline-ring"
+target-size = 44
+reduced-motion = "opacity-only"

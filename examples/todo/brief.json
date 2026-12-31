@@ -1,0 +1,20 @@
+{
+  "title": "todo",
+  "alt": { "en": "A terminal: two things are added to a list, one is marked done." },
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "show": { "terminal": { "columns": 64, "rows": 16, "prompt": "$ " } },
+  "files": ["bin/todo"],
+  "steps": [
+    { "id": "seed", "do": "type", "text": "todo add Water the plants >/dev/null", "hidden": true, "expect": { "exit": 0 } },
+    { "id": "add", "do": "type", "text": "todo add Buy oat milk", "expect": "Added: Buy oat milk" },
+    { "id": "done", "do": "type", "text": "todo done 1", "expect": "Done: Water the plants" },
+    { "id": "list", "do": "type", "text": "TODO_SLOW=2 todo list", "expect": "Buy oat milk", "look": "[x] Water the plants" }
+  ],
+  "say": {
+    "add": { "en": "Add a thing with one line.", "de": "Eine Zeile legt einen Eintrag an." },
+    "done": { "en": "Mark it done by its number.", "de": "Die Nummer hakt ihn ab." },
+    "list": { "en": "The list shows what is still open.", "de": "Die Liste zeigt, was offen ist." }
+  }
+}

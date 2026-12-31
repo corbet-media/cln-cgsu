@@ -1,0 +1,235 @@
+{
+  "$defs": {
+    "Recording": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "terminal": {
+              "additionalProperties": false,
+              "properties": {
+                "start": {
+                  "description": "What stood there before the first step.",
+                  "type": "string"
+                },
+                "steps": {
+                  "items": {
+                    "$ref": "#/$defs/TerminalStep"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "start",
+                "steps"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "terminal"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "web": {
+              "additionalProperties": false,
+              "properties": {
+                "steps": {
+                  "items": {
+                    "$ref": "#/$defs/WebStep"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "steps"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "web"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Rect": {
+      "additionalProperties": false,
+      "description": "A box in CSS pixels of the page.",
+      "properties": {
+        "h": {
+          "format": "double",
+          "type": "number"
+        },
+        "w": {
+          "format": "double",
+          "type": "number"
+        },
+        "x": {
+          "format": "double",
+          "type": "number"
+        },
+        "y": {
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ],
+      "type": "object"
+    },
+    "Spot": {
+      "additionalProperties": false,
+      "description": "A part of the page and the height of its smallest text (CSS pixels).",
+      "properties": {
+        "rect": {
+          "$ref": "#/$defs/Rect"
+        },
+        "text": {
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "rect",
+        "text"
+      ],
+      "type": "object"
+    },
+    "TerminalStep": {
+      "additionalProperties": false,
+      "properties": {
+        "exit": {
+          "description": "The exit code, where a command ended in this step.",
+          "format": "int32",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "output": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "format": "uint32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "typed": {
+          "description": "`type`: what the terminal showed after each typed character.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "output"
+      ],
+      "type": "object"
+    },
+    "WebStep": {
+      "additionalProperties": false,
+      "properties": {
+        "after": {
+          "type": "string"
+        },
+        "before": {
+          "description": "The page before the action, with the thing in view: PNG, base64, twice the size.",
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "look": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Spot"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Where to look afterwards."
+        },
+        "missing": {
+          "description": "The text of a `look` or `expect` that was not found.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "page": {
+          "description": "The page's visible text and the values of its fields, for `expect` and the privacy scan.",
+          "type": "string"
+        },
+        "target": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Rect"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The thing clicked or typed into."
+        },
+        "typed": {
+          "description": "The thing after each typed character.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "waited": {
+          "description": "Waited this long for what came, in milliseconds.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "before",
+        "after",
+        "page",
+        "waited"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "recording": {
+      "$ref": "#/$defs/Recording"
+    }
+  },
+  "required": [
+    "recording"
+  ],
+  "title": "Session",
+  "type": "object"
+}

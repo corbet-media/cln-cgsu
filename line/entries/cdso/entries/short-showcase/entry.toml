@@ -1,0 +1,10 @@
+contract = 1
+about = "Short demo outline duration bound for cgs-line verification."
+state = "draft"
+
+[fields]
+character = ["concise"]
+signature = "Keeps every demo compact between 2 and 25 seconds."
+never = ["long filler"]
+unit = "seconds"
+size = [2, 25]

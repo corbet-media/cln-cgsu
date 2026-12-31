@@ -1,0 +1,38 @@
+{
+  "contract": 1,
+  "order": "0194e162-0000-7000-8000-000000000401",
+  "kind": "demo.film",
+  "rough": true,
+  "language": "en",
+  "brief": {
+    "title": "Rough terminal todo walkthrough",
+    "alt": {
+      "en": "Rough terminal demo adding and listing a todo item."
+    },
+    "width": 640,
+    "height": 360,
+    "fps": 30,
+    "show": {
+      "terminal": {
+        "columns": 48,
+        "rows": 12,
+        "prompt": "$ "
+      }
+    },
+    "steps": [
+      { "id": "add", "do": "type", "text": "todo add Buy oat milk", "expect": "Added: Buy oat milk" },
+      { "id": "list", "do": "type", "text": "todo list", "expect": "Buy oat milk" }
+    ],
+    "say": {
+      "add": { "en": "Add a task." },
+      "list": { "en": "List open tasks." }
+    },
+    "rights": {
+      "holder": "House",
+      "license": "CC-BY-4.0",
+      "territories": ["001"],
+      "audience": "general"
+    }
+  },
+  "requestedAt": "2026-12-29T02:00:00.000Z[UTC]"
+}

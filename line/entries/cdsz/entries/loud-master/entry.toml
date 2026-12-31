@@ -1,0 +1,8 @@
+contract = 1
+about = "Loud master sound entry for cgs-line person-words override check."
+state = "draft"
+
+[fields]
+character = ["loud"]
+signature = "High loudness target for override checks."
+loudness = -9.0

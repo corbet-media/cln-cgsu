@@ -1,0 +1,38 @@
+{
+  "contract": 1,
+  "order": "0194e162-0000-7000-8000-000000000402",
+  "kind": "demo.film",
+  "rough": true,
+  "language": "en",
+  "brief": {
+    "title": "Rough web notes demo",
+    "alt": {
+      "en": "Rough web demo typing a note title and clicking Save."
+    },
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "show": {
+      "web": {
+        "address": "notes.html",
+        "width": 960,
+        "height": 540
+      }
+    },
+    "steps": [
+      { "id": "write", "do": "type", "on": "textbox \"Title\"", "text": "Water plants" },
+      { "id": "save", "do": "click", "on": "button \"Save\"", "expect": "rough save" }
+    ],
+    "say": {
+      "write": { "en": "Type the note title." },
+      "save": { "en": "Save the note." }
+    },
+    "rights": {
+      "holder": "House",
+      "license": "CC-BY-4.0",
+      "territories": ["001"],
+      "audience": "general"
+    }
+  },
+  "requestedAt": "2026-12-29T02:01:00.000Z[UTC]"
+}

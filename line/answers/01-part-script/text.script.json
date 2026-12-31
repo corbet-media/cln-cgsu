@@ -1,0 +1,13 @@
+{
+  "contract": 1,
+  "title": "Run cargo check",
+  "lines": [
+    {
+      "id": "build",
+      "speaker": "Ada",
+      "text": "Run cargo check in the project root to verify compilation cleanly.",
+      "pauseBeforeMs": 0,
+      "pauseAfterMs": 300
+    }
+  ]
+}

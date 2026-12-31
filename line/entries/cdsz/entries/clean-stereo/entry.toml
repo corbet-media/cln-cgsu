@@ -1,0 +1,11 @@
+contract = 1
+about = "Clean stereo sound defaults for cgs-line demo verification."
+state = "draft"
+
+[fields]
+character = ["clear", "balanced"]
+signature = "Focused stereo image at -14 LUFS."
+attack = "gentle"
+release = "clean-stop"
+stereo-width = "focused"
+loudness = -14.0

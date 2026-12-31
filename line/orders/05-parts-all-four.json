@@ -1,0 +1,104 @@
+{
+  "contract": 1,
+  "order": "0194e162-0000-7000-8000-000000000505",
+  "kind": "demo.film",
+  "language": "en",
+  "zone": "private",
+  "brief": {
+    "title": "All four demo parts together",
+    "alt": {
+      "en": "Terminal demo composing text.script, audio.voiceover, graphic.markup, and sound.effect."
+    },
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "show": {
+      "terminal": {
+        "columns": 48,
+        "rows": 12,
+        "prompt": "$ "
+      }
+    },
+    "steps": [
+      { "id": "save", "do": "type", "text": "echo 'saved'", "expect": "saved" }
+    ],
+    "parts": [
+      {
+        "role": "script",
+        "kind": "text.script",
+        "brief": {
+          "topic": "Save note walkthrough",
+          "purpose": "narration",
+          "speakers": ["Ada"],
+          "rights": {
+            "holder": "House",
+            "license": "CC-BY-4.0",
+            "territories": ["001"],
+            "audience": "general"
+          }
+        }
+      },
+      {
+        "role": "voice",
+        "kind": "audio.voiceover",
+        "onStep": "save",
+        "markDeps": [{ "part": "script", "mark": "line" }],
+        "brief": {
+          "title": "Save narration",
+          "text": "Click Save to store the note cleanly.",
+          "seconds": 2,
+          "rights": {
+            "holder": "House",
+            "license": "CC-BY-4.0",
+            "territories": ["001"],
+            "audience": "general"
+          }
+        }
+      },
+      {
+        "role": "callout",
+        "kind": "graphic.markup",
+        "onStep": "save",
+        "brief": {
+          "title": "Save button",
+          "items": [
+            { "type": "callout", "id": "save-btn", "at": [480, 270], "labelAt": [620, 220], "text": "Save note", "color": "accent" }
+          ],
+          "rights": {
+            "holder": "House",
+            "license": "CC-BY-4.0",
+            "territories": ["001"],
+            "audience": "general"
+          }
+        }
+      },
+      {
+        "role": "chime",
+        "kind": "sound.effect",
+        "onStep": "save",
+        "gain": -6.0,
+        "brief": {
+          "title": "Rise feedback",
+          "event": "rise",
+          "material": "glass",
+          "size": "small",
+          "force": "light",
+          "seconds": 0.5,
+          "rights": {
+            "holder": "House",
+            "license": "CC-BY-4.0",
+            "territories": ["001"],
+            "audience": "general"
+          }
+        }
+      }
+    ],
+    "rights": {
+      "holder": "House",
+      "license": "CC-BY-4.0",
+      "territories": ["001"],
+      "audience": "general"
+    }
+  },
+  "requestedAt": "2026-12-29T03:04:00.000Z[UTC]"
+}

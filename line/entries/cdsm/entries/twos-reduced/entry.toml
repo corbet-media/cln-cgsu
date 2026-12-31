@@ -1,0 +1,14 @@
+contract = 1
+about = "Twos cadence with measured motion for cgs-line demo verification."
+state = "draft"
+
+[fields]
+character = ["measured", "steady"]
+signature = "Held twos poses with brief stillness."
+never = ["sudden flash"]
+cadence = "twos"
+motion-pace = "measured"
+stillness = "brief"
+easing = "ease-out"
+cut-rhythm = "continuous"
+move-duration = [150, 450]

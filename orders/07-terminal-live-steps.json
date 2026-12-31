@@ -1,0 +1,37 @@
+{
+  "contract": 1,
+  "order": "0194e162-0000-7000-8000-000000000410",
+  "kind": "demo.film",
+  "language": "en",
+  "brief": {
+    "title": "Live caged terminal two-step run",
+    "alt": {
+      "en": "Live caged terminal recording printing two status lines."
+    },
+    "width": 640,
+    "height": 360,
+    "fps": 30,
+    "show": {
+      "terminal": {
+        "columns": 48,
+        "rows": 12,
+        "prompt": "$ "
+      }
+    },
+    "steps": [
+      { "id": "step1", "do": "type", "text": "printf 'step-1 ok\\n'", "expect": "step-1 ok" },
+      { "id": "step2", "do": "type", "text": "printf 'step-2 done\\n'", "expect": "step-2 done" }
+    ],
+    "say": {
+      "step1": { "en": "Run the first check.", "de": "Ersten Schritt pruefen." },
+      "step2": { "en": "Confirm completion.", "de": "Abschluss bestaetigen." }
+    },
+    "rights": {
+      "holder": "House",
+      "license": "CC-BY-4.0",
+      "territories": ["001"],
+      "audience": "general"
+    }
+  },
+  "requestedAt": "2026-12-29T02:09:00.000Z[UTC]"
+}

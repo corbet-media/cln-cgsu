@@ -1,0 +1,17 @@
+contract = 1
+about = "House demo brand entry for cgs-line verification."
+state = "draft"
+
+[fields]
+character = ["clear", "plain", "calm"]
+signature = "Clean dark-on-light contrast with crisp typography."
+never = ["neon gradients"]
+accent = "#2563EB"
+ground = "#F8FAFC"
+ink = "#0F172A"
+polarity = "light"
+display-face = ["Inter"]
+body-face = ["Inter"]
+mono-face = ["JetBrains Mono"]
+display-name = "House Studio"
+short-name = "House"

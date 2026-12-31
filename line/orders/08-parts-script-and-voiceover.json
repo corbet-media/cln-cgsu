@@ -1,0 +1,67 @@
+{
+  "contract": 1,
+  "order": "0194e162-0000-7000-8000-000000000508",
+  "kind": "demo.film",
+  "language": "en",
+  "zone": "private",
+  "brief": {
+    "title": "Script and voiceover demo",
+    "alt": {
+      "en": "Terminal demo with contracted script and voiceover parts."
+    },
+    "width": 640,
+    "height": 360,
+    "fps": 30,
+    "show": {
+      "terminal": {
+        "columns": 48,
+        "rows": 12,
+        "prompt": "$ "
+      }
+    },
+    "steps": [
+      { "id": "build", "do": "type", "text": "echo 'Finished'", "expect": "Finished" }
+    ],
+    "parts": [
+      {
+        "role": "script",
+        "kind": "text.script",
+        "brief": {
+          "topic": "Run cargo check",
+          "purpose": "narration",
+          "speakers": ["Ada"],
+          "rights": {
+            "holder": "House",
+            "license": "CC-BY-4.0",
+            "territories": ["001"],
+            "audience": "general"
+          }
+        }
+      },
+      {
+        "role": "voice",
+        "kind": "audio.voiceover",
+        "onStep": "build",
+        "markDeps": [{ "part": "script", "mark": "line" }],
+        "brief": {
+          "title": "Build step voiceover",
+          "text": "Run cargo check to verify compilation.",
+          "seconds": 2,
+          "rights": {
+            "holder": "House",
+            "license": "CC-BY-4.0",
+            "territories": ["001"],
+            "audience": "general"
+          }
+        }
+      }
+    ],
+    "rights": {
+      "holder": "House",
+      "license": "CC-BY-4.0",
+      "territories": ["001"],
+      "audience": "general"
+    }
+  },
+  "requestedAt": "2026-12-29T02:06:00.000Z[UTC]"
+}

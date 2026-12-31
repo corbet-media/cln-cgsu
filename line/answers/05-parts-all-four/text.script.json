@@ -1,0 +1,13 @@
+{
+  "contract": 1,
+  "title": "Save note walkthrough",
+  "lines": [
+    {
+      "id": "save",
+      "speaker": "Ada",
+      "text": "Click Save to write the updated note cleanly.",
+      "pauseBeforeMs": 0,
+      "pauseAfterMs": 300
+    }
+  ]
+}

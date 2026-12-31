@@ -1,0 +1,36 @@
+{
+  "contract": 1,
+  "order": "0194e162-0000-7000-8000-000000000405",
+  "kind": "demo.film",
+  "rough": true,
+  "language": "en",
+  "brief": {
+    "title": "Square 24fps terminal status",
+    "alt": {
+      "en": "Square rough terminal demo checking runtime status at 24 fps."
+    },
+    "width": 1080,
+    "height": 1080,
+    "fps": 24,
+    "show": {
+      "terminal": {
+        "columns": 50,
+        "rows": 14,
+        "prompt": "> "
+      }
+    },
+    "steps": [
+      { "id": "status", "do": "type", "text": "app status", "expect": "ready" }
+    ],
+    "say": {
+      "status": { "en": "Check runtime status." }
+    },
+    "rights": {
+      "holder": "House",
+      "license": "CC-BY-4.0",
+      "territories": ["001"],
+      "audience": "general"
+    }
+  },
+  "requestedAt": "2026-12-29T02:04:00.000Z[UTC]"
+}

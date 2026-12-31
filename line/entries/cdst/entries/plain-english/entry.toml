@@ -1,0 +1,11 @@
+contract = 1
+about = "Plain English caption tone for cgs-line demo verification."
+state = "draft"
+
+[fields]
+character = ["clear", "plain", "direct"]
+signature = "Short active captions without slang or exclamation marks."
+never = ["slang", "simply"]
+language-tag = "en"
+exclamation-marks = "never"
+emoji = "never"

@@ -1,0 +1,54 @@
+{
+  "contract": 1,
+  "order": "0194e162-0000-7000-8000-000000000502",
+  "kind": "demo.film",
+  "language": "en",
+  "zone": "private",
+  "brief": {
+    "title": "Single part: audio voiceover",
+    "alt": {
+      "en": "Terminal demo ordering only an audio.voiceover part."
+    },
+    "width": 640,
+    "height": 360,
+    "fps": 30,
+    "show": {
+      "terminal": {
+        "columns": 48,
+        "rows": 12,
+        "prompt": "$ "
+      }
+    },
+    "steps": [
+      { "id": "build", "do": "type", "text": "echo 'Finished'", "expect": "Finished" }
+    ],
+    "say": {
+      "build": { "en": "Run cargo check." }
+    },
+    "parts": [
+      {
+        "role": "voice",
+        "kind": "audio.voiceover",
+        "onStep": "build",
+        "brief": {
+          "title": "Build step narration",
+          "text": "Run cargo check to verify compilation.",
+          "seconds": 2,
+          "rights": {
+            "holder": "House",
+            "license": "CC-BY-4.0",
+            "territories": ["001"],
+            "audience": "general"
+          }
+        }
+      }
+    ],
+    "rights": {
+      "holder": "House",
+      "license": "CC-BY-4.0",
+      "territories": ["001"],
+      "audience": "general"
+    }
+  },
+  "requestedAt": "2026-12-29T03:01:00.000Z[UTC]"
+}
