@@ -75,6 +75,9 @@ fn tools_catalog_conforms_and_demo_exposes_tools() {
 fn demo_dispatches_named_tool_and_invented_second_tool_cleanly() {
     struct MultiToolDemo(Demo);
     impl Generator for MultiToolDemo {
+        fn takes_files(&self) -> bool {
+            true
+        }
         fn declaration(&self) -> Declaration {
             self.0.declaration()
         }

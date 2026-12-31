@@ -6,6 +6,7 @@ use std::path::Path;
 
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD as BASE64;
+use cgs::faces::Fonts;
 use serde_json::{Map, Value, json};
 
 use crate::brief::Brief;
@@ -54,7 +55,8 @@ pub fn captions_for(
 }
 
 /// Materializes the scene folder for `Engine`: `index.html`, `scene.css`, `scene.js`,
-/// `words.js`, `design.js`, `assets/p*.png`, and any contracted visual part files.
+/// `words.js`, `design.js`, `assets/p*.png`, the design's faces (`faces.css`, `design-fonts/`),
+/// and any contracted visual part files.
 pub fn materialize(
     dir: &Path,
     brief: &Brief,
@@ -62,6 +64,7 @@ pub fn materialize(
     session: &Session,
     design: &Value,
     visual_parts: &BTreeMap<String, Vec<u8>>,
+    fonts: &Fonts,
 ) -> Result<()> {
     std::fs::create_dir_all(dir)
         .map_err(|e| Refusal::unavailable(format!("{}: {e}", dir.display())))?;
@@ -79,6 +82,8 @@ pub fn materialize(
     write_file("index.html", INDEX.as_bytes())?;
     write_file("scene.css", STYLE.as_bytes())?;
     write_file("scene.js", SCRIPT.as_bytes())?;
+    write_file("faces.css", fonts.css("design-fonts").as_bytes())?;
+    fonts.write_into(&dir.join("design-fonts"))?;
 
     for (i, picture) in pictures(session).into_iter().enumerate() {
         let bytes = BASE64

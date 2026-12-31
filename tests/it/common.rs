@@ -594,7 +594,7 @@ impl World {
         World {
             store: FsStore::new(dir(name)),
             sink: MemorySink::default(),
-            door: FileDoor::new(repository("tests/it/fixtures/bundle.json")),
+            door: fixture_door(),
             parts_dir: dir(&format!("{name}-parts")),
         }
     }
@@ -726,8 +726,46 @@ impl Door for StaticDoor {
     }
 
     fn bundle(&self, _query: &Query) -> Result<Bundle> {
-        Bundle::from_value(self.0.clone())
+        Ok(with_fonts(&self.0))
     }
+}
+
+/// The answer saved with the test fonts and their files, as `cds door --files` would give it.
+fn saved_door_file(answer: &Value) -> PathBuf {
+    static NEXT: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0);
+    let next = NEXT.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    let dir = PathBuf::from(env!("CARGO_TARGET_TMPDIR"))
+        .join(format!("door-{}-{next}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let saved = dir.join("door.json");
+    cgs_testfonts::save(&saved, answer, &[]).unwrap();
+    saved
+}
+
+/// The saved answer of `tests/it/fixtures/bundle.json` with the test fonts, as a path for a
+/// program that is told `--door`.
+pub fn fixture_door_file() -> PathBuf {
+    let answer = std::fs::read_to_string(repository("tests/it/fixtures/bundle.json")).unwrap();
+    saved_door_file(&serde_json::from_str(&answer).unwrap())
+}
+
+pub fn fixture_door() -> FileDoor {
+    FileDoor::new(fixture_door_file())
+}
+
+pub fn with_fonts(answer: &Value) -> Bundle {
+    let query = Query {
+        kind: "demo.film".to_owned(),
+        style: None,
+        preset: None,
+        client: None,
+        campaign: None,
+        entries: Default::default(),
+        files: true,
+    };
+    FileDoor::new(saved_door_file(answer))
+        .bundle(&query)
+        .unwrap()
 }
 
 pub fn entry_from_toml(piece: &str, _category: &str, name: &str, toml_text: &str) -> Value {

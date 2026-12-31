@@ -16,7 +16,7 @@
 }
 html, body { margin: 0; padding: 0; overflow: hidden; }
 #film { position: relative; overflow: hidden; background: var(--ground);
-  font-family: "DejaVu Sans", "Liberation Sans", sans-serif; }
+  font-family: sans-serif; }
 #area { position: absolute; left: 0; top: 0; width: 100%; overflow: hidden; }
 #world { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
 #window { position: absolute; background: var(--term); border-radius: 6px; overflow: hidden;
@@ -27,7 +27,7 @@ html, body { margin: 0; padding: 0; overflow: hidden; }
 #bar span#name { margin-left: 1.2em; color: var(--ink-on-ground); white-space: nowrap; }
 #bar span#progress { margin-left: auto; margin-right: 1.2em; color: var(--ink-on-ground); opacity: 0.75; font-size: 0.85em; white-space: nowrap; }
 #term, #page { position: relative; }
-#term { font-family: "DejaVu Sans Mono", "Liberation Mono", monospace; color: var(--ink); }
+#term { font-family: monospace; color: var(--ink); }
 #term span, #term b { position: absolute; white-space: pre; font-weight: 400; }
 #term b { font-weight: 700; }
 #term .cursor { background: var(--ink); opacity: 0.75; }
@@ -42,7 +42,7 @@ html, body { margin: 0; padding: 0; overflow: hidden; }
 #progress-bar > div { height: 100%; width: 0%; background: var(--accent); }
 #say { margin: 0; color: var(--band-ink); text-align: center; line-height: 1.25; max-width: 86%; width: 86%; }
 #keys { position: absolute; background: var(--band); color: var(--band-ink);
-  border-radius: 8px; visibility: hidden; font-family: "DejaVu Sans Mono", monospace; }
+  border-radius: 8px; visibility: hidden; font-family: monospace; }
 #cut { position: absolute; background: var(--band); border-radius: 8px; visibility: hidden;
   display: flex; align-items: center; justify-content: center; }
 #cut i { display: block; width: 0; height: 0; border-style: solid;

@@ -337,6 +337,7 @@ fn window(
     (scale, window)
 }
 
+/// The width of a letter in em where the face is not at hand.
 const CELL_W: f64 = 0.602;
 const CELL_H: f64 = 1.3;
 
@@ -566,15 +567,16 @@ pub fn plan_with_style(
         (Show::Terminal(t), Recording::Terminal { start, steps }) => {
             let (cols, rows) = (f64::from(t.columns), f64::from(t.rows));
             let most = MAX_FONT_1080 * f64::from(height) / 1080.0;
+            let cell_w = style.mono_advance.unwrap_or(CELL_W);
             let (font, mut w) = window(
                 width,
                 area,
-                cols * CELL_W,
+                cols * cell_w,
                 rows * CELL_H,
                 Some(most),
                 style.ui.density_scale,
             );
-            (w.font, w.cell_w, w.cell_h) = (font, font * CELL_W, font * CELL_H);
+            (w.font, w.cell_w, w.cell_h) = (font, font * cell_w, font * CELL_H);
             let mut screen = Emulator::new(t.columns, t.rows)?;
             screen.feed(start);
             film.plan.window = Some(w);

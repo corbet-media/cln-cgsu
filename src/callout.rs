@@ -4,6 +4,7 @@
 //! which holds only what was drawn, is laid over the film: the text underneath stays sharp and
 //! goes on moving.
 
+use cgs::faces::Fonts;
 use std::collections::BTreeMap;
 use std::path::Path;
 
@@ -61,6 +62,7 @@ pub struct Film<'a> {
     pub plan: &'a Plan,
     pub session: &'a Session,
     pub design: &'a Value,
+    pub fonts: &'a Fonts,
 }
 
 /// Pictures of the bare window for these parts, by role: no pointer, no zoom, no part on it.
@@ -76,6 +78,7 @@ pub fn grounds(
         plan,
         session,
         design,
+        fonts,
     } = film;
     let wanted: Vec<(&str, f64)> = specs
         .iter()
@@ -98,7 +101,15 @@ pub fn grounds(
     bare.keys.clear();
     bare.cuts.clear();
     let scene_dir = dir.join("bare");
-    scene::materialize(&scene_dir, brief, &bare, session, design, &BTreeMap::new())?;
+    scene::materialize(
+        &scene_dir,
+        brief,
+        &bare,
+        session,
+        design,
+        &BTreeMap::new(),
+        fonts,
+    )?;
     let mut stills_at: Vec<f64> = wanted.iter().map(|(_, at)| *at).collect();
     stills_at.sort_by(f64::total_cmp);
     stills_at.dedup();

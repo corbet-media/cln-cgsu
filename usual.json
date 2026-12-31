@@ -14,8 +14,7 @@
       "accent": "#e8a317",
       "accent-ink": "#1c1b19",
       "body-face": [
-        "DejaVu Sans",
-        "Liberation Sans",
+        "Noto Sans",
         "sans-serif"
       ],
       "border": "#a8a29e",
@@ -24,8 +23,7 @@
       "contrast-min": 4.5,
       "danger": "#b91c1c",
       "display-face": [
-        "DejaVu Sans",
-        "Liberation Sans",
+        "Noto Sans",
         "sans-serif"
       ],
       "elevation": "soft-shadow",
@@ -36,8 +34,7 @@
       "line-height": 1.25,
       "line-height-display": 1.2,
       "mono-face": [
-        "DejaVu Sans Mono",
-        "Liberation Mono",
+        "Noto Sans Mono",
         "monospace"
       ],
       "palette": [
@@ -184,6 +181,9 @@
       "density": "moderate",
       "distance": "close",
       "dynamics": "controlled",
+      "groove": [
+        "straight"
+      ],
       "origin": "acoustic",
       "release": "ring-out",
       "space": "dry",

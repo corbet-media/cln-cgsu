@@ -57,6 +57,9 @@
   const colour = (c) =>
     c === "ink" ? "var(--ink)" : c === "ground" ? "var(--term)" : c[0] === "#" ? c : "var(--" + c + ")";
 
+  // Every face of the design is asked for at once: the engine waits for fonts that are loading,
+  // not for one that nothing has drawn with yet.
+  if (document.fonts) document.fonts.forEach((f) => f.load());
   if (Array.isArray(look.displayFace) && look.displayFace.length) {
     by("bar").style.fontFamily = look.displayFace.join(", ");
   }

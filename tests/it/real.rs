@@ -39,6 +39,7 @@ fn drawn(home: &PathBuf, brief: &Brief, session: &Session, name: &str) {
         session,
         &style.design_json(),
         &BTreeMap::new(),
+        &cgs::faces::Fonts::default(),
     )
     .unwrap();
     let render_plan = RenderPlan {

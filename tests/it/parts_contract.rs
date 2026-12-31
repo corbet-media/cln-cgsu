@@ -311,6 +311,14 @@ fn all_four_contract_part_kinds_marks_and_single_part_exchange_work() {
         "assets/parts/callout.svg".to_owned(),
         b"<svg xmlns='http://www.w3.org/2000/svg'/>".to_vec(),
     )]);
+    let design = crate::common::with_fonts(&serde_json::json!({
+        "contract": 1,
+        "query": { "kind": "demo.film" },
+        "layers": [],
+        "pieces": [],
+        "entries": {}
+    }));
+    let fonts = cgs::faces::Fonts::new(&design, &Default::default()).unwrap();
     cgsu::scene::materialize(
         &scene_dir,
         &b1,
@@ -318,9 +326,19 @@ fn all_four_contract_part_kinds_marks_and_single_part_exchange_work() {
         &s1,
         &made1.settings["design"],
         &visual,
+        &fonts,
     )
     .unwrap();
     assert!(scene_dir.join("assets/parts/callout.svg").is_file());
+    // The design's faces are files of the scene, declared under their family names.
+    let css = std::fs::read_to_string(scene_dir.join("faces.css")).unwrap();
+    assert!(css.contains("font-family:\"Noto Sans Mono\""), "{css}");
+    for face in fonts.all().iter().flat_map(|font| &font.faces) {
+        assert!(scene_dir.join("design-fonts").join(&face.file).is_file());
+        assert!(css.contains(&face.file), "{css}");
+    }
+    let index = std::fs::read_to_string(scene_dir.join("index.html")).unwrap();
+    assert!(index.contains("href=\"faces.css\""), "{index}");
     let dom_probe = std::process::Command::new(cgsu::cage::find("node").unwrap())
         .arg("-e")
         .arg(

@@ -9,7 +9,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 use std::process::Command;
 
-use cgs::door::{Bundle, Door, FileDoor, Query};
+use cgs::door::{Bundle, Door, Query};
 use cgs::kit::Generator;
 use cgs::noun::{Declaration, Determinism, KindDecl, Order, OrderId, Styles};
 use cgs::store::{OrderState, Store};
@@ -129,7 +129,7 @@ impl Door for OrdersDoor {
         }
         let mut val = self.0.clone();
         val["entries"] = Value::Object(entries);
-        Bundle::from_value(val)
+        Ok(crate::common::with_fonts(&val))
     }
 }
 
@@ -152,7 +152,7 @@ fn orders_validate_and_run_through_standin() {
     let schema = jsonschema::validator_for(&brief::brief_schema()).unwrap();
     let mut seen_ids: BTreeSet<OrderId> = BTreeSet::new();
     let entries_door = OrdersDoor::new();
-    let empty_door = FileDoor::new(repository("tests/it/fixtures/bundle.json"));
+    let empty_door = crate::common::fixture_door();
     let tool_findings =
         ToolCatalog::validate_dir(&repository("tools"), Some(&demo().declaration()));
     assert!(
@@ -308,9 +308,7 @@ fn cli_declaration_schema_check_and_missing_engine_refusal() {
             "--store",
             store.to_str().unwrap(),
             "--door",
-            repository("tests/it/fixtures/bundle.json")
-                .to_str()
-                .unwrap(),
+            crate::common::fixture_door_file().to_str().unwrap(),
             "--routes",
             routes.to_str().unwrap(),
         ])

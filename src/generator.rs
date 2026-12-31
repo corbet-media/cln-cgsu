@@ -8,6 +8,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 
 use cgs::descriptions::Uses;
+use cgs::faces::Fonts;
 use cgs::kit::{Check, Generator, InputBlob, Made, MadeCaption, MadeOutput, Make, PartsCall};
 use cgs::noun::{
     By, Declaration, Determinism, KindDecl, Mark, MarkDecl, MarkKind, MarkPosition, Pixels, Styles,
@@ -373,6 +374,10 @@ impl Generator for Demo {
         option_env!("CGS_BUILD_COMMIT")
     }
 
+    fn takes_files(&self) -> bool {
+        true
+    }
+
     fn checks(&self) -> Vec<Box<dyn Check>> {
         checks::all_in(self.sandbox)
     }
@@ -385,6 +390,18 @@ impl Generator for Demo {
             make.order.rough,
             make.design.usual(),
         )?;
+        // The scene gets the design's faces as files; the family taken stands first in each
+        // list, so that the scene asks for one that is there.
+        let fonts = Fonts::new(make.design, make.inputs)?;
+        let mut adjustments = Vec::new();
+        for (field, list) in [
+            ("look.display-face", &mut style.look.display_face),
+            ("look.body-face", &mut style.look.body_face),
+            ("look.mono-face", &mut style.look.mono_face),
+        ] {
+            adjustments.extend(fonts.take(field, list)?);
+        }
+        style.measure_mono(&fonts);
         let language = make.order.language.as_deref();
         let chosen_lang = brief
             .pick_language(language.or(style.tone_language_tag()))?
@@ -618,6 +635,7 @@ impl Generator for Demo {
                     plan: &plan,
                     session: &session,
                     design: &style.design_json(),
+                    fonts: &fonts,
                 },
                 dir,
                 self.sandbox,
@@ -888,7 +906,15 @@ impl Generator for Demo {
         if let Some(obj) = design.as_object_mut() {
             obj.insert("parts".to_owned(), Value::Object(parts_design));
         }
-        scene::materialize(&scene_dir, &brief, &plan, &session, &design, &visual_parts)?;
+        scene::materialize(
+            &scene_dir,
+            &brief,
+            &plan,
+            &session,
+            &design,
+            &visual_parts,
+            &fonts,
+        )?;
 
         let render_plan = RenderPlan {
             scene_dir,
@@ -999,7 +1025,7 @@ impl Generator for Demo {
             by: By::CODE,
             used_fields: style.used_fields,
             not_followed: style.not_followed,
-            adjustments: Vec::new(),
+            adjustments,
             check_results: Vec::new(),
             marks,
         };

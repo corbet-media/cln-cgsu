@@ -7,6 +7,7 @@ use std::collections::BTreeMap;
 use cgs::Result;
 use cgs::descriptions::{EntryView, MadeNotFollowed};
 use cgs::door::Usual;
+use cgs::faces::Fonts;
 use cgs::noun::PersonNote;
 use cgs_tone::{self, Tone, ToneSetting};
 use serde::{Deserialize, Serialize};
@@ -225,6 +226,8 @@ pub struct ResolvedDemoStyle {
     pub words_overrides: Vec<String>,
     pub used_fields: BTreeMap<String, Vec<String>>,
     pub not_followed: Vec<MadeNotFollowed>,
+    /// How wide a letter of the terminal's face is, in em; `None` without its file.
+    pub mono_advance: Option<f64>,
     usual_looks: UsualLooks,
 }
 
@@ -246,6 +249,18 @@ impl UsualLooks {
 }
 
 impl ResolvedDemoStyle {
+    /// Asks the file of the mono face that stands first how wide its letters are: the grid of the
+    /// terminal is laid out by that, and a guess leaves the cursor and marks beside their letters.
+    pub fn measure_mono(&mut self, fonts: &Fonts) {
+        self.mono_advance = self
+            .look
+            .mono_face
+            .first()
+            .and_then(|family| fonts.named(family)?.face(400, false))
+            .and_then(|face| cgs_convert::advances_em(&face.bytes, 400.0, "M"))
+            .and_then(|advances| advances.first().copied().flatten());
+    }
+
     /// Where an order starts that nobody described, from this generator's own copy.
     pub fn neutral(rough: bool) -> Self {
         Self::from_usual(rough, usual::copy())
@@ -315,6 +330,7 @@ impl ResolvedDemoStyle {
             words_overrides: Vec::new(),
             used_fields: BTreeMap::new(),
             not_followed: Vec::new(),
+            mono_advance: None,
             usual_looks: UsualLooks::default(),
         }
     }

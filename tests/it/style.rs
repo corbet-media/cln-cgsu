@@ -411,6 +411,7 @@ fn every_followed_field_in_uses_toml_changes_parameters_or_plan() {
             &base_sess,
             &style.design_json(),
             &BTreeMap::new(),
+            &cgs::faces::Fonts::default(),
         )
         .unwrap();
         let out = std::process::Command::new(&node)

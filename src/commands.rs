@@ -297,6 +297,8 @@ fn stage(demo: &Demo, tools: &dyn ToolsPort, args: &Args<'_>) -> Result<Staged> 
         &session,
         &style.design_json(),
         &BTreeMap::new(),
+        // These commands read no design, so there is no face to hand on.
+        &cgs::faces::Fonts::default(),
     )?;
     Ok(Staged {
         scene_dir,
