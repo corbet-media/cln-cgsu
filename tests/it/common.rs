@@ -54,7 +54,7 @@ pub fn bwrap_cage() -> std::result::Result<(), &'static str> {
     RESULT
         .get_or_init(|| {
             let true_bin = cgsu::cage::helper("true").map_err(|r| r.reason)?;
-            let work = cgsu::process::TempDir::new("bwrap-probe").map_err(|r| r.reason)?;
+            let work = cgs::process::TempDir::outside_home("bwrap-probe").map_err(|r| r.reason)?;
             cgsu::cage::Cage::new(work.path(), true)
                 .checked(
                     &true_bin.to_string_lossy(),
@@ -74,13 +74,13 @@ pub fn recording_cage_probe() -> std::result::Result<(), &'static str> {
     static RESULT: OnceLock<std::result::Result<(), String>> = OnceLock::new();
     RESULT
         .get_or_init(|| {
-            let work = cgsu::process::TempDir::new("rec-probe").map_err(|r| r.reason)?;
+            let work = cgs::process::TempDir::outside_home("rec-probe").map_err(|r| r.reason)?;
             cgsu::cage::prepare(work.path(), &[]).map_err(|r| r.reason)?;
             let cage = RecordingCage::new(true, None);
             let mut cmd = cage
                 .command(work.path(), None, None, &[], &["true"])
                 .map_err(|r| r.reason)?;
-            cgsu::process::checked(&mut cmd, std::time::Duration::from_secs(10))
+            cgs::process::checked(&mut cmd, std::time::Duration::from_secs(10))
                 .map(|_| ())
                 .map_err(|r| r.reason)
         })

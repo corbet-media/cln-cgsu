@@ -13,10 +13,10 @@ use rustix::termios::{Winsize, tcsetwinsize};
 
 use crate::brief::{Do, Expect, Step, Terminal, key_bytes};
 use crate::cage::{self, RecordingCage};
-use crate::process::{self, TempDir};
 use crate::screen::{Emulator, plain};
 use crate::session::{Event, Recording, Session, TerminalStep};
 use crate::{Refusal, Result};
+use cgs::process::{self, TempDir};
 
 const SESSION_LIMIT: Duration = Duration::from_secs(5 * 60);
 const STEP_LIMIT: Duration = Duration::from_secs(60);
@@ -217,7 +217,7 @@ pub fn record(
     files: &[(String, Vec<u8>)],
     steps: &[Step],
 ) -> Result<Session> {
-    let work = TempDir::new("session")?;
+    let work = TempDir::outside_home("session")?;
     cage::prepare(work.path(), files)?;
     let (master, name, slave) = open(terminal.columns, terminal.rows)?;
     let mut env = vec![

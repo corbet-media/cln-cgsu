@@ -16,9 +16,9 @@ use serde::{Deserialize, Serialize};
 use crate::brief::SoundEntry;
 use crate::cage;
 use crate::measure::{self, AUDIO_FORMATS, FILM_FORMATS, Ffmpeg, Loudness, WAV_FORMATS};
-use crate::process::TempDir;
 use crate::style::{ResolvedDemoStyle, StereoWidth};
 use crate::{Refusal, Result};
+use cgs::process::TempDir;
 
 const TIMELINE_RATE: u32 = 48_000;
 
@@ -211,7 +211,7 @@ pub fn mix_and_join_in(
     out_film: &Path,
     sandbox: bool,
 ) -> Result<SoundReport> {
-    let tmp = TempDir::new("cstt-mix")?;
+    let tmp = TempDir::outside_home("cstt-mix")?;
     let total_ms = ((total_seconds * 1000.0).round().max(1.0)) as u64;
     let mut tracks = Vec::with_capacity(cues.len() + 1);
     let mut pieces = Vec::new();

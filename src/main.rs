@@ -2,7 +2,6 @@
 
 #![forbid(unsafe_code)]
 
-use std::path::Path;
 use std::process::ExitCode;
 
 use cgsu::cage::RecordingCage;
@@ -13,44 +12,11 @@ fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let words: Vec<&str> = args.iter().map(String::as_str).collect();
     match words.as_slice() {
-        ["schema", "--write"] => {
-            if let Err(e) = std::fs::create_dir_all("schema") {
-                eprintln!("schema: {e}");
-                return ExitCode::FAILURE;
-            }
-            for (name, text) in cgsu::brief::schema_files() {
-                let path = Path::new("schema").join(name);
-                if let Err(e) = std::fs::write(&path, text) {
-                    eprintln!("{}: {e}", path.display());
-                    return ExitCode::FAILURE;
-                }
-            }
-            ExitCode::SUCCESS
-        }
-        ["schema", "--check"] => {
-            for (name, expected) in cgsu::brief::schema_files() {
-                let path = Path::new("schema").join(name);
-                match std::fs::read_to_string(&path) {
-                    Ok(actual) if actual == expected => {}
-                    Ok(_) => {
-                        eprintln!("stale schema: {}", path.display());
-                        return ExitCode::from(3);
-                    }
-                    Err(e) => {
-                        eprintln!("{}: {e}", path.display());
-                        return ExitCode::FAILURE;
-                    }
-                }
-            }
-            ExitCode::SUCCESS
-        }
-        ["schema", kind] if *kind == KIND => {
-            println!("{:#}", cgsu::brief::brief_schema());
-            ExitCode::SUCCESS
-        }
-        ["schema", other] => {
-            eprintln!("unknown kind {other:?}; expected {KIND}");
-            ExitCode::FAILURE
+        ["schema", what] => {
+            cgs::cli::schema_command(what, cgsu::brief::schema_files, |kind| match kind {
+                KIND => Ok(cgsu::brief::brief_schema()),
+                other => Err(format!("unknown kind {other:?}; expected {KIND}")),
+            })
         }
         [
             "info" | "read" | "list" | "find" | "parts" | "note" | "offer" | "pick" | "plan"

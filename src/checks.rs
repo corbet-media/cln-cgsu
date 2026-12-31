@@ -16,12 +16,13 @@ use crate::brief::Brief;
 use crate::cage;
 use crate::judge::Judged;
 use crate::measure;
-use crate::process::TempDir;
 use crate::render::Problem;
 use crate::sound::SoundReport;
 use crate::style::{ResolvedDemoStyle, StereoWidth};
 use crate::timing::{self, Looked, Said, TargetSize};
 use crate::usual;
+use cgs::noun::cdsq_answer as ans;
+use cgs::process::TempDir;
 
 pub const CHECKS: [(&str, ReasonCode); 21] = [
     ("u.expect", ReasonCode::Defect),
@@ -83,14 +84,6 @@ pub struct Notes {
     pub cut_frames: Vec<u64>,
 }
 
-fn ans(category: &str, field: &str, measure: &str) -> CdsqAnswer {
-    CdsqAnswer {
-        category: category.to_owned(),
-        field: field.to_owned(),
-        measure: Some(measure.to_owned()),
-    }
-}
-
 fn tone_cdsq_id(id: &str) -> Option<&'static str> {
     match id {
         "u.language_tag" => Some("cdsq.tone.language-tag"),
@@ -121,14 +114,7 @@ pub fn cdsq_answers(id: &str) -> Vec<CdsqAnswer> {
 }
 
 pub fn declared() -> Vec<CheckDecl> {
-    CHECKS
-        .iter()
-        .map(|&(id, code)| CheckDecl {
-            id: id.to_owned(),
-            code,
-            answers: cdsq_answers(id),
-        })
-        .collect()
+    cgs::noun::declared_checks(&CHECKS, cdsq_answers)
 }
 
 pub fn notes(made: &Made) -> Option<Notes> {
@@ -243,7 +229,7 @@ fn on_film<T>(made: &Made, look: impl FnOnce(&Path) -> crate::Result<T>) -> Resu
         .iter()
         .find(|o| o.role == "film")
         .ok_or("no film was made")?;
-    let dir = TempDir::new("check").map_err(|r| r.reason)?;
+    let dir = TempDir::outside_home("check").map_err(|r| r.reason)?;
     let path = dir.path().join("film.mp4");
     std::fs::write(&path, &video.bytes).map_err(|e| e.to_string())?;
     look(&path).map_err(|r| r.reason)
@@ -541,8 +527,10 @@ pub fn finding_in(
         },
         "u.flicker" => {
             match on_film(made, |p| measure::detect_flicker_in(p, cut_frames, sandbox)) {
-                Ok(None) => Finding::Pass,
-                Ok(Some(frame)) => {
+                Ok(measure::FrameProbe::Clean) => Finding::Pass,
+                // too short to hold a frame between two others: nothing is proven either way
+                Ok(measure::FrameProbe::Unproven(why)) => Finding::unproven(why),
+                Ok(measure::FrameProbe::AtFrame(frame)) => {
                     let ms = frame * 1000 / u64::from(notes.fps.max(1));
                     Finding::Faults(vec![
                         Fault::new(
@@ -661,7 +649,7 @@ pub fn finding_in(
             }
             for track in &made.captions {
                 if let Err(why) =
-                    measure::check_vtt(&String::from_utf8_lossy(&track.bytes), notes.seconds)
+                    cgs::vtt::check(&String::from_utf8_lossy(&track.bytes), notes.seconds)
                 {
                     return Finding::fail(format!("captions {}: {why}", track.language));
                 }

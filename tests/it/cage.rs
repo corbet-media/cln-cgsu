@@ -10,10 +10,10 @@ use std::process::Command;
 use std::time::Duration;
 
 use cgs::Code;
+use cgs::process::TempDir;
 use cgs::tools::ToolFacts;
 use cgsu::cage::{self, Cage};
 use cgsu::measure::{self, AUDIO_FORMATS};
-use cgsu::process::TempDir;
 use cgsu::render::{RenderPlan, RenderQuality, RenderResult};
 use serde_json::json;
 
@@ -38,7 +38,7 @@ fn security_1_ordinary_identity_and_chrome_sandbox_required() {
     if !require_bwrap() {
         return;
     }
-    let work = TempDir::new("sec1").unwrap();
+    let work = TempDir::outside_home("sec1").unwrap();
     let out = Cage::new(work.path(), true)
         .checked(
             &sh(),
@@ -215,7 +215,7 @@ fn security_2_fixed_helpers_and_no_planting() {
         return;
     }
     if let Some(got) = nix_true {
-        let work = TempDir::new("sec2-nix").unwrap();
+        let work = TempDir::outside_home("sec2-nix").unwrap();
         Cage::new(work.path(), true)
             .checked(&got.to_string_lossy(), &[], Duration::from_secs(10))
             .unwrap();
@@ -227,7 +227,7 @@ fn security_2_fixed_helpers_and_no_planting() {
         bwrap.display()
     );
 
-    let work = TempDir::new("sec2").unwrap();
+    let work = TempDir::outside_home("sec2").unwrap();
     let host_cargo_bin = std::env::var_os("HOME")
         .map(PathBuf::from)
         .map(|h| h.join(".cargo/bin"));
@@ -258,12 +258,12 @@ fn security_3_no_host_files_or_writable_engine() {
     if !require_bwrap() {
         return;
     }
-    let work = TempDir::new("sec3-work").unwrap();
-    let other_tmp = TempDir::new("sec3-secret").unwrap();
+    let work = TempDir::outside_home("sec3-work").unwrap();
+    let other_tmp = TempDir::outside_home("sec3-secret").unwrap();
     let canary = other_tmp.path().join("canary.txt");
     std::fs::write(&canary, b"secret-canary").unwrap();
 
-    let engine_dir = TempDir::new("sec3-engine").unwrap();
+    let engine_dir = TempDir::outside_home("sec3-engine").unwrap();
     std::fs::write(engine_dir.path().join("marker"), b"engine-ok").unwrap();
 
     let host_home = std::env::var("HOME").unwrap_or_else(|_| "/root".to_owned());
@@ -296,8 +296,8 @@ fn security_4_no_host_sockets_devices_or_network() {
     if !require_bwrap() {
         return;
     }
-    let work = TempDir::new("sec4-work").unwrap();
-    let sock_dir = TempDir::new("sec4-sock").unwrap();
+    let work = TempDir::outside_home("sec4-work").unwrap();
+    let sock_dir = TempDir::outside_home("sec4-sock").unwrap();
     let sock_path = sock_dir.path().join("host.sock");
     let _unix = UnixListener::bind(&sock_path).unwrap();
     let tcp = TcpListener::bind("127.0.0.1:0").unwrap();
@@ -334,7 +334,7 @@ fn security_5_killing_bwrap_ends_setsid_child() {
     if !require_bwrap() {
         return;
     }
-    let work = TempDir::new("sec5").unwrap();
+    let work = TempDir::outside_home("sec5").unwrap();
     let alive = work.path().join("alive");
     let script = "setsid sh -c 'while :; do echo x >> /work/alive; sleep 0.05; done' >/dev/null 2>&1 & sleep 60";
     let result = Cage::new(work.path(), true).run(
@@ -354,7 +354,7 @@ fn security_5_killing_bwrap_ends_setsid_child() {
 /// Security 6: a symlink planted in the cage output directory is never followed when copying out.
 #[test]
 fn security_6_output_symlink_refused() {
-    let work = TempDir::new("sec6").unwrap();
+    let work = TempDir::outside_home("sec6").unwrap();
     let dest = dir("sec6-out");
     symlink("/etc/passwd", work.path().join("film.mp4")).unwrap();
     symlink("/etc", work.path().join("stills")).unwrap();
@@ -371,8 +371,8 @@ fn security_6_output_symlink_refused() {
 /// Security 9: temporary folders are mode 0700 with random names.
 #[test]
 fn security_9_tempdir_mode_0700_and_random() {
-    let a = TempDir::new("perm").unwrap();
-    let b = TempDir::new("perm").unwrap();
+    let a = TempDir::outside_home("perm").unwrap();
+    let b = TempDir::outside_home("perm").unwrap();
     let mode_a = std::fs::symlink_metadata(a.path())
         .unwrap()
         .permissions()
@@ -382,7 +382,7 @@ fn security_9_tempdir_mode_0700_and_random() {
     assert_ne!(a.path(), b.path());
     let name = a.path().file_name().unwrap().to_string_lossy();
     assert!(
-        name.starts_with("cgsu-perm-") && name.len() == "cgsu-perm-".len() + 32,
+        name.starts_with("cgs-perm-") && name.len() == "cgs-perm-".len() + 32,
         "{name}"
     );
 }
@@ -478,7 +478,7 @@ fn program_never_disables_cage_without_switch() {
             .code,
         Code::Unavailable
     );
-    let cage_work = TempDir::new("no-cage-cmd").unwrap();
+    let cage_work = TempDir::outside_home("no-cage-cmd").unwrap();
     let cmd_err = Cage::new(cage_work.path(), true)
         .command_in(
             "sh",

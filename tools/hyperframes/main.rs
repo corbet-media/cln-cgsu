@@ -7,9 +7,11 @@ use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 use std::process::{Command, ExitCode};
 
+use cgs::film::film_tag;
+use cgs::process::run_in_group;
+use cgs::process::{self, TempDir};
 use cgs::tools::ToolFacts;
 use cgsu::cage::{self, Cage};
-use cgsu::process::{self, TempDir};
 use cgsu::render::{Problem, RenderPlan, RenderQuality, RenderResult};
 use cgsu::{Refusal, Result};
 use serde_json::{Value, json};
@@ -69,7 +71,7 @@ fn is_executable_file(path: &Path) -> bool {
 fn delegate_exe(exe: &Path, args: &[String]) -> Result<Vec<u8>> {
     let mut cmd = Command::new(exe);
     cmd.args(args);
-    let out = process::run_in_group(&mut cmd)?;
+    let out = run_in_group(&mut cmd)?;
     if !out.status.success() {
         return Err(Refusal::unavailable(format!(
             "{} failed ({}):\n{}",
@@ -119,8 +121,8 @@ fn run(args: &[String]) -> Result<()> {
         }
         Some("build") => {
             let (plan_path, out_dir) = parse_build_args(&args[1..])?;
-            let plan_bytes = cage::read_no_follow(&plan_path)?;
-            cage::ensure_dir_no_follow(&out_dir)?;
+            let plan_bytes = cgs::below::read_file(&plan_path)?;
+            cgs::below::ensure_dir(&out_dir)?;
             let home = resolve_engine_home()?;
             if is_executable_file(&home) {
                 let _ = delegate_exe(
@@ -294,7 +296,7 @@ fn call_hyperframes(
 }
 
 fn stage_scene(plan: &RenderPlan, sandbox: bool) -> Result<(TempDir, String)> {
-    let work = TempDir::new("engine")?;
+    let work = TempDir::outside_home("engine")?;
     let scene_dir = work.path().join("scene");
     let io = |e: std::io::Error| Refusal::unavailable(format!("staging the scene: {e}"));
     copy_dir(&plan.scene_dir, &scene_dir).map_err(io)?;
@@ -332,24 +334,6 @@ fn adapt_html(html: &str, plan: &RenderPlan) -> Result<String> {
         .unwrap_or(out.len());
     out.insert_str(end, &script);
     Ok(out)
-}
-
-fn film_tag(html: &str) -> Option<usize> {
-    let lower = html.to_ascii_lowercase();
-    let mut from = 0;
-    while let Some(found) = lower[from..].find("<div") {
-        let start = from + found + "<div".len();
-        let end = start + lower[start..].find('>')?;
-        let tag = &html[start..end];
-        if [" id=\"film\"", " id='film'", "\nid=\"film\""]
-            .iter()
-            .any(|id| tag.contains(id))
-        {
-            return Some(start);
-        }
-        from = start;
-    }
-    None
 }
 
 fn copy_dir(from: &Path, to: &Path) -> std::io::Result<()> {
@@ -437,7 +421,7 @@ fn build_with_dir_engine(home: &Path, plan: &RenderPlan, out_dir: &Path) -> Resu
     }
     .to_owned();
 
-    cage::ensure_dir_no_follow(out_dir)?;
+    cgs::below::ensure_dir(out_dir)?;
 
     if !plan.stills_at.is_empty() {
         let (work, guest_scene) = stage_scene(plan, sandbox)?;
@@ -489,7 +473,8 @@ fn build_with_dir_engine(home: &Path, plan: &RenderPlan, out_dir: &Path) -> Resu
         };
         let bytes =
             serde_json::to_vec_pretty(&result).map_err(|e| Refusal::unavailable(e.to_string()))?;
-        cage::write_below_no_follow(out_dir, "result.json", &bytes)?;
+        cgs::below::ensure_dir(out_dir)?;
+        cgs::below::write_file(out_dir, "result.json", &bytes)?;
         return Ok(());
     }
 
@@ -572,6 +557,7 @@ fn build_with_dir_engine(home: &Path, plan: &RenderPlan, out_dir: &Path) -> Resu
     };
     let bytes =
         serde_json::to_vec_pretty(&result).map_err(|e| Refusal::unavailable(e.to_string()))?;
-    cage::write_below_no_follow(out_dir, "result.json", &bytes)?;
+    cgs::below::ensure_dir(out_dir)?;
+    cgs::below::write_file(out_dir, "result.json", &bytes)?;
     Ok(())
 }

@@ -10,7 +10,6 @@ pub mod commands;
 pub mod generator;
 pub mod judge;
 pub mod measure;
-pub mod process;
 pub mod render;
 pub mod scene;
 pub mod screen;

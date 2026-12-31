@@ -14,11 +14,11 @@ use crate::brief::{Brief, Show};
 use crate::cage::Files;
 use crate::generator::{Demo, KIND, record};
 use crate::judge::judge;
-use crate::process::TempDir;
 use crate::render::{RenderPlan, RenderQuality, RenderResult};
 use crate::session::{Recording, Session, TerminalStep};
 use crate::style::ResolvedDemoStyle;
 use crate::{Refusal, Result, scene, timing};
+use cgs::process::TempDir;
 
 const USAGE: &str = "usage:
   record <brief.json> --out <dir>
@@ -97,7 +97,7 @@ fn read(path: &Path) -> Result<Vec<u8>> {
 }
 
 fn write(path: &Path, bytes: &[u8]) -> Result<()> {
-    crate::cage::write_no_follow(path, bytes)
+    cgs::below::write_path(path, bytes)
 }
 
 pub fn load(path: &Path) -> Result<(Brief, Files)> {
@@ -219,8 +219,8 @@ fn record_command(
     let to = PathBuf::from(args.need("out")?);
     let (brief, files) = load(Path::new(args.brief))?;
     let session = session(demo, tools, &args, &brief, &files)?;
-    crate::cage::ensure_dir_no_follow(&to)?;
-    crate::cage::write_below_no_follow(&to, "session.json", &session.to_json()?)?;
+    cgs::below::ensure_dir(&to)?;
+    cgs::below::write_file(&to, "session.json", &session.to_json()?)?;
     match (&session.recording, &brief.show) {
         (Recording::Terminal { start, steps }, Show::Terminal(t)) => {
             let mut text = format!("{}\n", json!(start));
@@ -288,7 +288,7 @@ fn stage(demo: &Demo, tools: &dyn ToolsPort, args: &Args<'_>) -> Result<Staged> 
     let session = session(demo, tools, args, &brief, &files)?;
     let style = ResolvedDemoStyle::neutral(false);
     let plan = timing::plan_with_style(&brief, &session, language, &BTreeMap::new(), &style)?;
-    let dir = TempDir::new("demo")?;
+    let dir = TempDir::outside_home("demo")?;
     let scene_dir = dir.path().join("scene");
     scene::materialize(
         &scene_dir,
@@ -331,7 +331,7 @@ fn stills(
         .into());
     }
     let spec = default_tool_spec(demo)?;
-    let work = TempDir::new("stills")?;
+    let work = TempDir::outside_home("stills")?;
     let plan = RenderPlan {
         scene_dir: staged.scene_dir.clone(),
         width: staged.width,
@@ -351,10 +351,10 @@ fn stills(
         None,
     )?;
     let result: RenderResult = built.parse_result()?;
-    crate::cage::ensure_dir_no_follow(&to)?;
+    cgs::below::ensure_dir(&to)?;
     let mut files = Vec::with_capacity(result.stills.len());
     for rel in &result.stills {
-        crate::cage::write_below_no_follow(&to, rel, &built.read_file(rel)?)?;
+        cgs::below::write_file(&to, rel, &built.read_file(rel)?)?;
         files.push(to.join(rel));
     }
     print(out, &json!({ "stills": files, "seconds": staged.seconds }))?;
@@ -385,10 +385,10 @@ fn film(
         .into());
     }
     if let Some(parent) = to.parent().filter(|p| !p.as_os_str().is_empty()) {
-        crate::cage::ensure_dir_no_follow(parent)?;
+        cgs::below::ensure_dir(parent)?;
     }
     let spec = default_tool_spec(demo)?;
-    let work = TempDir::new("film")?;
+    let work = TempDir::outside_home("film")?;
     let plan = RenderPlan {
         scene_dir: staged.scene_dir.clone(),
         width: staged.width,

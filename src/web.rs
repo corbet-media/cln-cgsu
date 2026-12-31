@@ -8,9 +8,9 @@ use serde_json::json;
 
 use crate::brief::{Step, Web};
 use crate::cage::{self, RecordingCage};
-use crate::process::{self, TempDir};
 use crate::session::{Recording, Session, WebStep};
 use crate::{Refusal, Result};
+use cgs::process::{self, TempDir};
 
 const DRIVER: &str = include_str!("../recorder/web.mjs");
 const LIMIT: Duration = Duration::from_secs(5 * 60);
@@ -62,7 +62,7 @@ pub fn record(
         .map_err(|e| Refusal::unavailable(format!("web runtime: {e}")))?;
     let engine_path = cage.runtime_path(&runtime);
     let chrome = engine_path.join(browser(&runtime)?);
-    let work = TempDir::new("web")?;
+    let work = TempDir::outside_home("web")?;
     cage::prepare(work.path(), files)?;
     let home_path = cage.home_path(work.path());
     let job = json!({
