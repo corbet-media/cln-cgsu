@@ -740,7 +740,7 @@ console.log(JSON.stringify(snap));
     let neg_note = PersonNote {
         text: "Do not use dark mode; use light mode instead, light mode please.".to_owned(),
         kind: PersonNoteKind::Order,
-        at: cgs::cal::time::Instant::from_unix_ms(0),
+        at: cgs::cal::time::Instant::from_unix_ms(0).unwrap(),
         by: None,
         decision: None,
         chosen: None,
@@ -768,7 +768,7 @@ console.log(JSON.stringify(snap));
     let dedup_note = PersonNote {
         text: "Do not use dark mode; use light mode instead, light mode please.".to_owned(),
         kind: PersonNoteKind::Order,
-        at: cgs::cal::time::Instant::from_unix_ms(0),
+        at: cgs::cal::time::Instant::from_unix_ms(0).unwrap(),
         by: None,
         decision: None,
         chosen: None,
@@ -1027,7 +1027,7 @@ fn unfollowed_fields_are_reported_and_person_words_win_in_full_run() {
     let note = PersonNote {
         text: "Switch to dark polarity, on twos, -16 LUFS, reduced motion".to_owned(),
         kind: PersonNoteKind::Order,
-        at: cgs::cal::time::Instant::from_unix_ms(0),
+        at: cgs::cal::time::Instant::from_unix_ms(0).unwrap(),
         by: None,
         decision: None,
         chosen: None,
@@ -1196,7 +1196,7 @@ fn kit_run_accepts_full_entries_and_clean_word_overrides() {
         &[PersonNote {
             text: "dark mode".to_owned(),
             kind: PersonNoteKind::Order,
-            at: cgs::cal::time::Instant::from_unix_ms(0),
+            at: cgs::cal::time::Instant::from_unix_ms(0).unwrap(),
             by: None,
             decision: None,
             chosen: None,

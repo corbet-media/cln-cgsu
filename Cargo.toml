@@ -23,11 +23,11 @@ path = "tools/hyperframes/main.rs"
 avt = "0.21"
 base64 = "0.23"
 # Root media kit, nouns, store, door, CLI.
-cgs = { git = "https://git.corbet.ch/corbet-media/cln-cgs.git", rev = "83d1d0189a358e49174325757d648e01953a2f73" }
+cgs = { git = "https://git.corbet.ch/corbet-media/cln-cgs.git", rev = "f38eb68a8425f39132bc340385ed6a39e3f1ea8f" }
 # Root: how wide the letters of the terminal's face are.
-cgs-convert = { git = "https://git.corbet.ch/corbet-media/cln-cgs.git", rev = "83d1d0189a358e49174325757d648e01953a2f73" }
+cgs-convert = { git = "https://git.corbet.ch/corbet-media/cln-cgs.git", rev = "f38eb68a8425f39132bc340385ed6a39e3f1ea8f" }
 # Shared cdst reading, prompt formatting, and cdsq tone code checks.
-cgs-tone = { git = "https://git.corbet.ch/corbet-media/cln-cgs.git", rev = "83d1d0189a358e49174325757d648e01953a2f73" }
+cgs-tone = { git = "https://git.corbet.ch/corbet-media/cln-cgs.git", rev = "f38eb68a8425f39132bc340385ed6a39e3f1ea8f" }
 # Studio WAV, BS.1770 loudness, true peak, silence, and timeline joining.
 cstt-cut = { git = "https://git.corbet.ch/corbet-studio/cln-cstt.git", rev = "02e9146ea677df0caeaa694591abfff5566fe87b" }
 # Safe wrappers for pseudo-terminals, polling, and process-group cleanup.
@@ -38,10 +38,10 @@ serde_json = "1.0.154"
 
 [build-dependencies]
 # Stamps the commit into the binary so recipes pin the exact code that made them.
-cgs = { git = "https://git.corbet.ch/corbet-media/cln-cgs.git", rev = "83d1d0189a358e49174325757d648e01953a2f73" }
+cgs = { git = "https://git.corbet.ch/corbet-media/cln-cgs.git", rev = "f38eb68a8425f39132bc340385ed6a39e3f1ea8f" }
 
 [dev-dependencies]
-cgs-testfonts = { git = "https://git.corbet.ch/corbet-media/cln-cgs.git", rev = "83d1d0189a358e49174325757d648e01953a2f73" }
+cgs-testfonts = { git = "https://git.corbet.ch/corbet-media/cln-cgs.git", rev = "f38eb68a8425f39132bc340385ed6a39e3f1ea8f" }
 jsonschema = { version = "0.68", default-features = false }
 toml = "1"
 
